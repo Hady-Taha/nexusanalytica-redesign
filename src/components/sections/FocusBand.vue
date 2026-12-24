@@ -4,7 +4,7 @@ import MarqueeRow from '../ui/MarqueeRow.vue'
 </script>
 
 <template>
-  <div data-surface="red" class="bg-red py-5 text-paper md:py-7">
+  <div data-surface="red" class="keep-dark bg-red py-5 text-paper md:py-7">
     <MarqueeRow :items="focusAreas" :duration="38">
       <template #default="{ item }">
         <span class="display px-6 text-[clamp(2rem,5.2vw,5rem)] whitespace-nowrap md:px-10">

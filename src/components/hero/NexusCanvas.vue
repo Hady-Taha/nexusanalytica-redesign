@@ -1,13 +1,18 @@
 <script setup>
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { prefersReducedMotion } from '../../composables/useGsap'
+import { theme } from '../../composables/useTheme'
 import { edges, geodesic, neighbours, vertices } from '../../lib/icosahedron'
 
 // The living logo: the Nexus icosahedron turning in space inside a geodesic
 // shell, with current running along its edges. Drawn on a 2D canvas.
 
-const PAPER = '242, 238, 231'
-const FLARE = '255, 68, 51'
+// Colours per theme, as "r, g, b". On dark the current is added light
+// ('lighter'); on paper that would vanish, so there it is drawn as red ink.
+const PALETTES = {
+  dark: { line: '242, 238, 231', current: '255, 68, 51', spark: '255, 214, 190', heat: 0.34, blend: 'lighter' },
+  light: { line: '7, 7, 8', current: '213, 10, 24', spark: '213, 10, 24', heat: 0.13, blend: 'source-over' },
+}
 const RED = '213, 10, 24'
 const CAMERA = 4.6 // camera distance, in sphere radii
 const SHELL = 1.72 // radius of the outer geodesic shell
@@ -84,6 +89,7 @@ function draw(time) {
   const centerY = height * (wide ? 0.47 : 0.33)
   const unit = Math.min(width, height) * (wide ? 0.25 : 0.2) * state.zoom
   const reveal = state.reveal
+  const colors = PALETTES[theme.value]
 
   // 3D point (already rotated) to screen: [x, y, depth 0 (back) .. 1 (front), scale]
   const project = (point, radius) => {
@@ -104,8 +110,8 @@ function draw(time) {
 
   // Heat behind the object.
   const glow = context.createRadialGradient(centerX, centerY, 0, centerX, centerY, unit * 3)
-  glow.addColorStop(0, `rgba(${RED}, ${0.34 * reveal})`)
-  glow.addColorStop(0.4, `rgba(${RED}, ${0.1 * reveal})`)
+  glow.addColorStop(0, `rgba(${RED}, ${colors.heat * reveal})`)
+  glow.addColorStop(0.4, `rgba(${RED}, ${colors.heat * 0.3 * reveal})`)
   glow.addColorStop(1, `rgba(${RED}, 0)`)
   context.fillStyle = glow
   context.fillRect(0, 0, width, height)
@@ -113,7 +119,7 @@ function draw(time) {
   // Dust drifting at half the rotation speed, for depth.
   for (const mote of dust) {
     const [x, y, depth] = project(rotate(mote.point, pitch * 0.5, yaw * 0.5), mote.radius)
-    context.fillStyle = `rgba(${PAPER}, ${(0.1 + depth * 0.45) * reveal})`
+    context.fillStyle = `rgba(${colors.line}, ${(0.1 + depth * 0.45) * reveal})`
     context.beginPath()
     context.arc(x, y, mote.size * (0.6 + depth), 0, Math.PI * 2)
     context.fill()
@@ -124,14 +130,14 @@ function draw(time) {
   context.lineWidth = 1
   for (const [a, b] of shell.edges) {
     const depth = (shellPoints[a][2] + shellPoints[b][2]) / 2
-    context.strokeStyle = `rgba(${PAPER}, ${(0.03 + depth * depth * 0.17) * reveal})`
+    context.strokeStyle = `rgba(${colors.line}, ${(0.03 + depth * depth * 0.17) * reveal})`
     context.beginPath()
     context.moveTo(shellPoints[a][0], shellPoints[a][1])
     context.lineTo(shellPoints[b][0], shellPoints[b][1])
     context.stroke()
   }
   for (const [x, y, depth] of shellPoints) {
-    context.fillStyle = `rgba(${PAPER}, ${(0.08 + depth * 0.4) * reveal})`
+    context.fillStyle = `rgba(${colors.line}, ${(0.08 + depth * 0.4) * reveal})`
     context.beginPath()
     context.arc(x, y, 1 + depth * 1.2, 0, Math.PI * 2)
     context.fill()
@@ -148,7 +154,7 @@ function draw(time) {
     const [startX, startY] = corePoints[a]
     const endX = startX + (corePoints[b][0] - startX) * reveal
     const endY = startY + (corePoints[b][1] - startY) * reveal
-    context.strokeStyle = `rgba(${PAPER}, ${0.16 + Math.pow(depth, 1.6) * 0.84})`
+    context.strokeStyle = `rgba(${colors.line}, ${0.16 + Math.pow(depth, 1.6) * 0.84})`
     context.lineWidth = 0.8 + depth * 1.6
     context.beginPath()
     context.moveTo(startX, startY)
@@ -157,7 +163,7 @@ function draw(time) {
   }
 
   // Current running from node to node.
-  context.globalCompositeOperation = 'lighter'
+  context.globalCompositeOperation = colors.blend
   for (const pulse of pulses) {
     pulse.progress += delta * pulse.speed
     if (pulse.progress >= 1) {
@@ -171,8 +177,8 @@ function draw(time) {
     const strength = (0.35 + head[2] * 0.65) * reveal
 
     const trail = context.createLinearGradient(tail[0], tail[1], head[0], head[1])
-    trail.addColorStop(0, `rgba(${FLARE}, 0)`)
-    trail.addColorStop(1, `rgba(${FLARE}, ${strength})`)
+    trail.addColorStop(0, `rgba(${colors.current}, 0)`)
+    trail.addColorStop(1, `rgba(${colors.current}, ${strength})`)
     context.strokeStyle = trail
     context.lineWidth = 2 + head[2] * 2
     context.beginPath()
@@ -182,9 +188,9 @@ function draw(time) {
 
     const size = 10 + head[2] * 16
     const spark = context.createRadialGradient(head[0], head[1], 0, head[0], head[1], size)
-    spark.addColorStop(0, `rgba(255, 214, 190, ${strength})`)
-    spark.addColorStop(0.25, `rgba(${FLARE}, ${strength * 0.7})`)
-    spark.addColorStop(1, `rgba(${FLARE}, 0)`)
+    spark.addColorStop(0, `rgba(${colors.spark}, ${strength})`)
+    spark.addColorStop(0.25, `rgba(${colors.current}, ${strength * 0.7})`)
+    spark.addColorStop(1, `rgba(${colors.current}, 0)`)
     context.fillStyle = spark
     context.fillRect(head[0] - size, head[1] - size, size * 2, size * 2)
   }
@@ -192,7 +198,7 @@ function draw(time) {
 
   // Nodes on top.
   for (const [x, y, depth] of corePoints) {
-    context.fillStyle = `rgba(${PAPER}, ${0.3 + depth * 0.7})`
+    context.fillStyle = `rgba(${colors.line}, ${0.3 + depth * 0.7})`
     context.beginPath()
     context.arc(x, y, (1.8 + depth * 3.4) * reveal, 0, Math.PI * 2)
     context.fill()
@@ -220,6 +226,12 @@ function resize() {
   element.height = Math.round(height * ratio)
   if (!animated) draw(0)
 }
+
+// While the loop is not running (off screen, or reduced motion) a theme switch
+// still has to repaint the frame that is showing.
+watch(theme, () => {
+  if (context && !(animated && onScreen)) draw(lastTime)
+})
 
 function onPointerMove(event) {
   pointer.x = (event.clientX / window.innerWidth - 0.5) * 2

@@ -2,21 +2,66 @@
 
 /* Design tokens. Each becomes a utility: bg-ink, text-flare, border-line, ease-expo ... */
 @theme {
-  --color-ink: #070708;
-  --color-coal: #101013;
-  --color-graphite: #1a1a1f;
-  --color-line: #2c2c33;
-  --color-paper: #f2eee7;
-  --color-fog: #a09fa8; /* secondary text on dark */
+  /* Themed colours: these are the dark-theme values, the light theme swaps them
+     (see "Themes" below). So bg-ink is always the page and text-paper its text. */
+  --color-ink: #070708; /* page background */
+  --color-coal: #101013; /* raised surface */
+  --color-graphite: #1a1a1f; /* raised surface, one step further */
+  --color-line: #2c2c33; /* hairlines */
+  --color-paper: #f2eee7; /* text, and the fill of inverted sections */
+  --color-fog: #a09fa8; /* secondary text on ink */
   --color-smoke: #57565d; /* secondary text on paper */
+  --color-flare: #ff4433; /* accent text and lines on ink */
+  --color-signal: #d50a18; /* accent text on paper */
+
+  /* Fixed colours: the same in both themes. */
   --color-red: #d50a18; /* brand red, for fills */
-  --color-flare: #ff4433; /* brighter red, for small text and lines on dark */
   --color-ember: #ff8a4c;
+  --color-chalk: #f2eee7; /* light text on red, logo tiles */
+  --color-night: #070708;
+  --color-page: var(--color-ink); /* the page background, also inside .keep-dark */
 
   --font-sans: "Archivo Variable", "Segoe UI", system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, Consolas, monospace;
 
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Themes. Dark is the default; composables/useTheme.js sets data-theme="light"
+   on <html>. The light theme swaps the neutrals, so the page turns to paper and
+   the inverted sections (stories, responsibility) turn dark. */
+:root[data-theme='light'] {
+  --color-ink: #f2eee7;
+  --color-coal: #e9e4db;
+  --color-graphite: #ded8cd;
+  --color-line: #cbc4b8;
+  --color-paper: #0a0a0c;
+  --color-fog: #5b5a61;
+  --color-smoke: #a3a2ab;
+  --color-flare: #d50a18;
+  --color-signal: #ff4433;
+}
+
+/* Red panels look the same in both themes: inside .keep-dark the themed colours
+   go back to their dark values. Keep in step with @theme above. */
+:root[data-theme='light'] .keep-dark {
+  --color-ink: #070708;
+  --color-coal: #101013;
+  --color-graphite: #1a1a1f;
+  --color-line: #2c2c33;
+  --color-paper: #f2eee7;
+  --color-fog: #a09fa8;
+  --color-smoke: #57565d;
+  --color-flare: #ff4433;
+  --color-signal: #d50a18;
+}
+
+/* Theme switch: the new theme grows out of the toggle as a circle, driven from
+   useTheme.js, so the browser's default cross-fade is turned off. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 /* tall: desktop screens high enough for full-height sticky panels.
@@ -77,7 +122,7 @@
 
   ::selection {
     background-color: var(--color-red);
-    color: var(--color-paper);
+    color: var(--color-chalk);
   }
 
   :focus-visible {
@@ -119,7 +164,7 @@
 
   .pill-red {
     background-color: var(--color-red);
-    color: var(--color-paper);
+    color: var(--color-chalk);
   }
   .pill-red:hover {
     background-color: var(--color-paper);
@@ -166,6 +211,12 @@
   opacity: 0.09;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.5 0 0 0 -0.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   animation: grain 0.8s steps(4) infinite;
+}
+
+/* The grain is white specks; on the light theme it has to be dark. */
+[data-theme='light'] .grain {
+  filter: invert(1);
+  opacity: 0.07;
 }
 
 @keyframes grain {

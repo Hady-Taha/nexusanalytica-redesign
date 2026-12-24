@@ -77,7 +77,7 @@ useGsap(root, ({ gsap, revealUp }) => {
 </script>
 
 <template>
-  <section id="contact" ref="root" data-surface="red" class="overflow-hidden bg-red px-5 py-28 text-paper md:px-10 md:py-40">
+  <section id="contact" ref="root" data-surface="red" class="keep-dark overflow-hidden bg-red px-5 py-28 text-paper md:px-10 md:py-40">
     <p class="label mb-6"><span class="text-ink">(08)</span> Contact</p>
     <h2 class="contact-title display text-[clamp(3rem,11.5vw,13rem)] whitespace-nowrap">
       Let’s work<br />together

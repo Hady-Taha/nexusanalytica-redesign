@@ -12,6 +12,13 @@
       name="description"
       content="Nexus Analytica: consultancy services and data-driven solutions for the energy and industrial sectors across the MENA region."
     />
+    <script>
+      // Apply a saved light theme before first paint (dark is the default).
+      // The toggle lives in src/composables/useTheme.js.
+      try {
+        if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'
+      } catch {}
+    </script>
     <title>Nexus Analytica – Your Ideal Partner in all your Energy-related Projects</title>
   </head>
   <body>

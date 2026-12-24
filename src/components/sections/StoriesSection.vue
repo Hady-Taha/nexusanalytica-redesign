@@ -70,24 +70,24 @@ useGsap(root, ({ revealUp }) => {
             class="absolute inset-0 -mx-5 origin-bottom scale-y-0 bg-red transition-transform duration-500 ease-expo group-hover:scale-y-100 md:-mx-10"
             aria-hidden="true"
           />
-          <span class="label relative text-smoke transition-colors duration-300 group-hover:text-paper/70">
+          <span class="label relative text-smoke transition-colors duration-300 group-hover:text-chalk/70">
             {{ pad(index + 1) }}
           </span>
           <span class="relative">
             <span
-              class="block text-[clamp(1.15rem,2.2vw,2.1rem)] leading-[1.08] font-semibold tracking-tight transition-[color,translate] duration-500 ease-expo group-hover:translate-x-3 group-hover:text-paper"
+              class="block text-[clamp(1.15rem,2.2vw,2.1rem)] leading-[1.08] font-semibold tracking-tight transition-[color,translate] duration-500 ease-expo group-hover:translate-x-3 group-hover:text-chalk"
             >
               {{ item.title }}
             </span>
             <span
-              class="label mt-3 block text-smoke transition-[color,translate] duration-500 ease-expo group-hover:translate-x-3 group-hover:text-paper/80"
+              class="label mt-3 block text-smoke transition-[color,translate] duration-500 ease-expo group-hover:translate-x-3 group-hover:text-chalk/80"
             >
               {{ item.tags.join(' · ') }}
             </span>
           </span>
           <svg
             viewBox="0 0 24 24"
-            class="relative size-6 self-center transition-[color,rotate] duration-500 ease-expo group-hover:rotate-45 group-hover:text-paper md:size-8"
+            class="relative size-6 self-center transition-[color,rotate] duration-500 ease-expo group-hover:rotate-45 group-hover:text-chalk md:size-8"
             fill="none"
             stroke="currentColor"
             stroke-width="1.5"

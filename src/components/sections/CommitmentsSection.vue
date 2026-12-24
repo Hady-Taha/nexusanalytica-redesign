@@ -33,7 +33,7 @@ useGsap(root, ({ revealUp }) => {
           aria-hidden="true"
         />
         <div class="commitment relative flex h-full min-h-[17rem] flex-col justify-between p-6 md:p-8">
-          <span class="label text-red transition-colors duration-500 group-hover:text-flare">
+          <span class="label text-signal transition-colors duration-500 group-hover:text-flare">
             0{{ index + 1 }}
           </span>
           <div>

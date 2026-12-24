@@ -3,6 +3,7 @@ import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { careersUrl, nav } from '../../data/site'
 import { lockScroll } from '../../composables/useLenis'
 import NexusMark from '../ui/NexusMark.vue'
+import ThemeToggle from '../ui/ThemeToggle.vue'
 
 const stuck = ref(false) // past the top: the bar gets a backdrop
 const hidden = ref(false) // scrolling down: the bar slides away
@@ -59,6 +60,7 @@ onBeforeUnmount(() => {
       </nav>
 
       <div class="flex items-center gap-3">
+        <ThemeToggle />
         <a href="#contact" class="pill pill-red hidden sm:inline-flex">Let's talk</a>
         <button
           type="button"

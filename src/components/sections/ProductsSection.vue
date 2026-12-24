@@ -11,8 +11,9 @@ import SectionHeader from '../ui/SectionHeader.vue'
 const root = ref(null)
 
 // Per product: card colours, the pill style that reads on them, and the illustration.
+// The red card is .keep-dark, so it (and the phone on it) looks the same in both themes.
 const looks = {
-  charge: { card: 'bg-red text-paper', soft: 'text-paper/85', pill: 'ink', mock: MockCharge },
+  charge: { card: 'keep-dark bg-red text-paper', soft: 'text-paper/85', pill: 'ink', mock: MockCharge },
   monitor: { card: 'bg-paper text-ink', soft: 'text-smoke', pill: 'ink', mock: MockMonitor },
   industrial: {
     card: 'bg-graphite text-paper ring-1 ring-line ring-inset',
@@ -29,7 +30,7 @@ useGsap(root, ({ gsap, tall, revealUp }) => {
   }
 
   // Tall desktop screens: cards stick and stack. Each one sinks back and
-  // darkens as the next slides over it.
+  // fades towards the page colour as the next slides over it.
   const cards = gsap.utils.toArray('.product')
   cards.slice(0, -1).forEach((card, index) => {
     const covering = {
@@ -103,7 +104,7 @@ useGsap(root, ({ gsap, tall, revealUp }) => {
             <component :is="looks[product.id].mock" />
           </div>
 
-          <div class="product-shade pointer-events-none absolute inset-0 bg-ink opacity-0" aria-hidden="true" />
+          <div class="product-shade pointer-events-none absolute inset-0 bg-page opacity-0" aria-hidden="true" />
         </div>
       </article>
     </div>

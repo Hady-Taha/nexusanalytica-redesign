@@ -21,7 +21,7 @@ useGsap(root, ({ revealLines }) => {
     <!-- The title never shrinks: when the aside cannot fit beside it, the aside drops below. -->
     <div class="max-w-full shrink-0">
       <p class="label mb-5" :class="light ? 'text-smoke' : 'text-fog'">
-        <span :class="light ? 'text-red' : 'text-flare'">({{ index }})</span> {{ label }}
+        <span :class="light ? 'text-signal' : 'text-flare'">({{ index }})</span> {{ label }}
       </p>
       <h2 class="section-title display text-[clamp(2.1rem,5.2vw,5.2rem)]"><slot /></h2>
     </div>

@@ -27,23 +27,42 @@ Node 20.19+ or 22.12+ is required (Vite 8).
 src/
   data/site.js        all text and links: nav, topics, products, stories, partners, news, offices
   data/glyphs.js      the nine line drawings used in the expertise cards
-  style.css           design tokens (@theme), type utilities, buttons, film grain
+  assets/partners/    partner logos (.webp), one per entry in `partners`
+  style.css           design tokens (@theme), the light theme, type utilities, buttons, film grain
   App.vue             page order
   components/
     hero/             headline and the animated 3D mark (canvas)
     sections/         one file per section of the page
     layout/           nav, footer, preloader, cursor
-    ui/               shared pieces: section header, pill link, marquee, logo mark
+    ui/               shared pieces: section header, pill link, marquee, logo mark, theme toggle
     mocks/            product illustrations (drawn in code, not real data)
   composables/
     useGsap.js        scoped GSAP setup with automatic cleanup
     useLenis.js       smooth scrolling, wired to ScrollTrigger
+    useTheme.js       dark / light switch
 ```
 
 ### Changing content
 
 Edit `src/data/site.js`. Sections read everything from there, so no markup changes are needed to
 add a story, a partner or a news item.
+
+To add a partner, put its logo in `src/assets/partners/` as a `.webp` (transparent or on white,
+about 400 px wide) and add `{ name, logo }` to `partners`, where `logo` is the file name without
+`.webp`. The wall is laid out for 31 logos plus the closing tile; with a different count, adjust
+that tile's `col-span-*` classes in `PartnersSection.vue` so the last row stays full.
+
+### Themes
+
+The site is dark by default, with a light theme behind the toggle in the nav. The choice is saved
+in the browser.
+
+- Colours are the `@theme` tokens in `src/style.css`. The light theme is the block under
+  "Themes" there: it swaps the neutral tokens, so `bg-ink` is the page colour and `text-paper`
+  its text in both themes. Build with those tokens and a component works in both.
+- `chalk`, `night` and `red` never change. Use them where a colour must not flip, for example
+  text on a red surface.
+- `.keep-dark` on a panel keeps everything inside it in its dark colours (the red sections).
 
 ### Contact form
 
@@ -81,6 +100,7 @@ Before this replaces the live site, remove the `robots` meta tag in `index.html`
 
 ## Notes
 
-- No photos or logo files were copied from the current site. The mark is redrawn as SVG and
-  partners are set as names.
+- No photos were copied from the current site, and the Nexus mark is redrawn as SVG. The partner
+  logos in `src/assets/partners/` do come from the current site (trimmed and converted to WebP);
+  they are their owners' trademarks.
 - Fonts are Archivo and JetBrains Mono, bundled through Fontsource (SIL Open Font License).

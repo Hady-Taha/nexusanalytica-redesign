@@ -48,14 +48,14 @@ onBeforeUnmount(() => detach())
 <template>
   <div
     ref="dot"
-    class="cursor-dot pointer-events-none fixed top-0 left-0 z-[70] size-3.5 rounded-full bg-paper opacity-0 mix-blend-difference"
+    class="cursor-dot pointer-events-none fixed top-0 left-0 z-[70] size-3.5 rounded-full bg-chalk opacity-0 mix-blend-difference"
     aria-hidden="true"
   />
 </template>
 
 <style scoped>
 .cursor-dot.on-red {
-  background-color: var(--color-ink);
+  background-color: var(--color-night);
   mix-blend-mode: normal;
 }
 </style>
