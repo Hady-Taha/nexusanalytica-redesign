@@ -25,9 +25,12 @@ onMounted(() => {
     }
   }
 
-  // The dot swells over anything clickable.
+  // The dot swells over anything clickable. On red surfaces the difference
+  // blend would turn it cyan, so there it stays a small ink dot instead.
   const onOver = (event) => {
-    const interactive = event.target.closest?.('a, button, [data-cursor]')
+    const onRed = Boolean(event.target.closest?.('[data-surface="red"], .pill-red'))
+    const interactive = !onRed && event.target.closest?.('a, button, [data-cursor]')
+    dot.value.classList.toggle('on-red', onRed)
     gsap.to(dot.value, { scale: interactive ? 4 : 1, duration: 0.4, ease: 'power3.out' })
   }
 
@@ -45,7 +48,14 @@ onBeforeUnmount(() => detach())
 <template>
   <div
     ref="dot"
-    class="pointer-events-none fixed top-0 left-0 z-[70] size-3.5 rounded-full bg-paper opacity-0 mix-blend-difference"
+    class="cursor-dot pointer-events-none fixed top-0 left-0 z-[70] size-3.5 rounded-full bg-paper opacity-0 mix-blend-difference"
     aria-hidden="true"
   />
 </template>
+
+<style scoped>
+.cursor-dot.on-red {
+  background-color: var(--color-ink);
+  mix-blend-mode: normal;
+}
+</style>

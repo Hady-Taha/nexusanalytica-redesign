@@ -62,6 +62,7 @@ useGsap(root, ({ revealUp }) => {
           :href="item.url"
           target="_blank"
           rel="noopener"
+          data-surface="red"
           class="group relative grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-baseline gap-x-4 py-6 md:grid-cols-[4rem_minmax(0,1fr)_auto] md:py-8"
         >
           <!-- Red sweep behind the row on hover. -->

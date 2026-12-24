@@ -64,6 +64,7 @@ useGsap(root, ({ gsap, tall, revealUp }) => {
         <div
           class="product-body relative grid origin-top gap-10 overflow-hidden rounded-3xl p-6 md:p-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-12 tall:h-[calc(100svh-7rem)] tall:max-h-[44rem]"
           :class="looks[product.id].card"
+          :data-surface="product.id === 'charge' ? 'red' : null"
         >
           <div class="flex flex-col">
             <div class="label flex items-center justify-between" :class="looks[product.id].soft">
