@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+/* Design tokens. Each becomes a utility: bg-ink, text-flare, border-line, ease-expo ... */
+@theme {
+  --color-ink: #070708;
+  --color-coal: #101013;
+  --color-graphite: #1a1a1f;
+  --color-line: #2c2c33;
+  --color-paper: #f2eee7;
+  --color-fog: #a09fa8; /* secondary text on dark */
+  --color-smoke: #57565d; /* secondary text on paper */
+  --color-red: #d50a18; /* brand red, for fills */
+  --color-flare: #ff4433; /* brighter red, for small text and lines on dark */
+  --color-ember: #ff8a4c;
+
+  --font-sans: "Archivo Variable", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, Consolas, monospace;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* tall: desktop screens high enough for full-height sticky panels.
+   short: low screens, where pinned panels switch to tighter type. */
+@custom-variant tall (@media (min-width: 1024px) and (min-height: 700px));
+@custom-variant short (@media (max-height: 700px));
+
+/* Wide, heavy, uppercase headline setting (Archivo's width axis at its maximum). */
+@utility display {
+  font-stretch: 125%;
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+}
+
+/* Small monospace caption used for section numbers, tags and metadata. */
+@utility label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Hollow lettering. Set --outline-color to change the stroke. */
+@utility outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--outline-color, var(--color-paper));
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer base {
+  html {
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+    scrollbar-gutter: stable;
+    scrollbar-color: var(--color-line) var(--color-ink);
+  }
+
+  html.is-locked {
+    overflow: hidden;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--color-red);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-flare);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* Pill buttons. Markup lives in components/ui/PillLink.vue. */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    padding: 0.85rem 1.3rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color 0.4s var(--ease-expo),
+      border-color 0.4s var(--ease-expo),
+      color 0.4s var(--ease-expo);
+  }
+
+  .pill-solid {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+  .pill-solid:hover {
+    background-color: var(--color-flare);
+  }
+
+  .pill-red {
+    background-color: var(--color-red);
+    color: var(--color-paper);
+  }
+  .pill-red:hover {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  .pill-ink {
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .pill-ink:hover {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  .pill-ghost {
+    border-color: color-mix(in srgb, currentColor 35%, transparent);
+  }
+  .pill-ghost:hover {
+    border-color: var(--color-paper);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  .pill-ghost-dark:hover {
+    border-color: var(--color-ink);
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+  }
+}
+
+/* SplitText line masks: room for accents and descenders in tight headlines. */
+.split-line-mask {
+  margin-block: -0.1em;
+  padding-block: 0.1em;
+}
+
+/* Film grain over the whole page. */
+.grain {
+  position: fixed;
+  inset: -8%;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.09;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.5 0 0 0 -0.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 0.8s steps(4) infinite;
+}
+
+@keyframes grain {
+  0% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-3%, 2%);
+  }
+  50% {
+    transform: translate(2%, -3%);
+  }
+  75% {
+    transform: translate(-2%, -2%);
+  }
+  100% {
+    transform: translate(3%, 3%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain {
+    animation: none;
+  }
+}
